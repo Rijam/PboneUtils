@@ -162,7 +162,7 @@ namespace PboneUtils.Projectiles.Storage
                     SoundEngine.PlaySound(UseSound);
                     localPlayer.chest = -1;
                     SetWhoAmIVariable(localPlayer.GetModPlayer<PortableStoragePlayer>(), -1);
-                    Recipe.FindRecipes();
+                    // Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
                     return;
                 }
 
@@ -175,13 +175,13 @@ namespace PboneUtils.Projectiles.Storage
                 Main.SetNPCShopIndex(0);
                 Main.playerInventory = true;
                 SoundEngine.PlaySound(UseSound);
-                Recipe.FindRecipes();
+                // Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
             }
         }
 
-        public override void PostDraw(Color lightColor)
+        public override void PostDraw(Player player, Color lightColor)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */
         {
-            base.PostDraw(lightColor);
+            base.PostDraw(player, lightColor);
 
             // Uhh is outline gamepad only? Gamepad players don't exist anyways
             //Main.spriteBatch.Draw(Outline, Projectile.position - Main.screenPosition - new Vector2(2f), null, lightColor, Projectile.rotation, Vector2.Zero, Projectile.scale, SpriteEffects.None, 0f);

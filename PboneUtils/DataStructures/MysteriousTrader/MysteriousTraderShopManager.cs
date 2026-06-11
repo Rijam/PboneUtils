@@ -15,9 +15,14 @@ namespace PboneUtils.DataStructures.MysteriousTrader
             Items = new Dictionary<MysteriousTraderItem, MysteriousTraderItemRarity>();
 
             MyRegisterItem(ItemID.TruffleWorm, MysteriousTraderItemRarity.Legendary, () => NPC.downedPlantBoss && !NPC.downedFishron);
+            MyRegisterItem(ItemID.EmpressButterfly, MysteriousTraderItemRarity.Legendary, () => NPC.downedPlantBoss && !NPC.downedEmpressOfLight);
             MyRegisterItem(ItemID.RodofDiscord, MysteriousTraderItemRarity.Legendary, () => NPC.downedMechBossAny);
             MyRegisterItem(ItemID.Terragrim, MysteriousTraderItemRarity.Legendary, () => NPC.downedBoss1);
-            MyRegisterItem(ItemID.LavaCharm, MysteriousTraderItemRarity.Legendary, () => Main.hardMode);
+            MyRegisterItem(ItemID.LavaCharm, MysteriousTraderItemRarity.Legendary, () => NPC.downedBoss3);
+            MyRegisterItem(ItemID.PalworldMinionCattiva, MysteriousTraderItemRarity.Legendary, () => NPC.DownedAnyPreHardmodeBoss);
+            MyRegisterItem(ItemID.PalworldMinionFoxsparks, MysteriousTraderItemRarity.Legendary, () => NPC.DownedAnyPreHardmodeBoss);
+            MyRegisterItem(ItemID.PalworldDigtoise, MysteriousTraderItemRarity.Legendary, () => NPC.DownedAnyPreHardmodeBoss);
+            MyRegisterItem(ItemID.PalworldChilletEgg, MysteriousTraderItemRarity.Legendary, () => NPC.DownedAnyPreHardmodeBoss);
 
             MyRegisterItem(ItemID.SittingDucksFishingRod, MysteriousTraderItemRarity.Rare, () => NPC.downedBoss3);
             MyRegisterItem(ItemID.PulseBow, MysteriousTraderItemRarity.Rare, () => NPC.downedPlantBoss);
@@ -34,6 +39,9 @@ namespace PboneUtils.DataStructures.MysteriousTrader
             MyRegisterItem(ItemID.SandstorminaBottle, MysteriousTraderItemRarity.Rare);
             MyRegisterItem(ItemID.CloudinaBottle, MysteriousTraderItemRarity.Rare);
             MyRegisterItem(ItemID.WhoopieCushion, MysteriousTraderItemRarity.Rare);
+            MyRegisterItem(ItemID.LuckyClover, MysteriousTraderItemRarity.Rare);
+            MyRegisterItem(ItemID.MagicString, MysteriousTraderItemRarity.Rare, Condition.DownedMechBossAll.IsMet);
+            MyRegisterItem(ItemID.YoYoGlove, MysteriousTraderItemRarity.Rare, () => NPC.downedMechBossAny);
 
             MyRegisterItem(ItemID.AmmoBox, MysteriousTraderItemRarity.Common, () => Main.hardMode);
             MyRegisterItem(ItemID.HermesBoots, MysteriousTraderItemRarity.Common, () => NPC.downedBoss1);

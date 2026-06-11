@@ -14,7 +14,7 @@ namespace PboneUtils.Items.Magnets
         public const int RunicTreasureMagnetRange = 1280;
         public const int MoonLordTreasureMagnetRange = 2560;
 
-        public override void GrabRange(Item item, Player player, ref int grabRange)
+        public override void GrabRange(WorldItem item, Player player, ref int grabRange)
         {
             // MP TODO: see how this works in mp
             base.GrabRange(item, player, ref grabRange);
@@ -31,7 +31,7 @@ namespace PboneUtils.Items.Magnets
             }
         }
 
-        public override void Update(Item item, ref float gravity, ref float maxFallSpeed)
+        public override void Update(WorldItem item, ref float gravity, ref float maxFallSpeed)
         {
             // MP TODO: is this run on all clients?
             base.Update(item, ref gravity, ref maxFallSpeed);

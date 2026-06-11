@@ -1,13 +1,21 @@
-<?xml version="1.0" encoding="utf-8"?>
+
 <Project Sdk="Microsoft.NET.Sdk">
-  <Import Project="..\tModLoader.targets" />
+
+	<!-- Import tModLoader mod properties -->
+	<Import Project="..\tModLoader.targets" />
   <PropertyGroup>
     <AssemblyName>PboneUtils</AssemblyName>
-    <TargetFramework>net6.0</TargetFramework>
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <LangVersion>latest</LangVersion>
+	<LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="tModLoader.CodeAssist" Version="0.1.*" />
+    <None Include="..\.editorconfig" Link=".editorconfig" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PboneLib\PboneLib.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Items\Building\Tools\" />
   </ItemGroup>
 </Project>

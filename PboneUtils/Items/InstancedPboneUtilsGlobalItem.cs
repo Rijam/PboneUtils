@@ -1,5 +1,6 @@
 ﻿using PboneLib.CustomLoading.Content.Implementations.Globals;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 
@@ -45,7 +46,7 @@ namespace PboneUtils.Items
                 // Check for spears (at least vanilla ones)
                 Projectile projectile = new Projectile();
                 projectile.SetDefaults(item.shoot);
-                if (projectile.aiStyle == 19)
+                if (projectile.aiStyle == ProjAIStyleID.Spear)
                 {
                     item.autoReuse = AutoswingOrig;
                     return true;

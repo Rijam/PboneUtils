@@ -47,13 +47,24 @@ namespace PboneUtils
             RegisterTwoItemGroup(AnyGoldBar, ItemID.GoldBar, ItemID.PlatinumBar);
         }
 
+        /*
         private void RegisterTwoItemGroup(string key, int item1, int item2)
         {
             RecipeGroup group = new RecipeGroup(() => $"{Lang.GetItemName(item1)}/{Lang.GetItemName(item2)}",
                 item1,
                 item2
             );
-            RecipeGroup.RegisterGroup(key, group);
+            RecipeGroup.RegisterGroup(key, group);// tModPorter Note: Removed. Replace this and "new RecipeGroup()" with RecipeGroup.Register
         }
-    }
+        */
+
+		private void RegisterTwoItemGroup(string key, int item1, int item2)
+        {
+            RecipeGroup.Register(
+                key,
+				$"{Lang.GetItemName(item1)}/{Lang.GetItemName(item2)}",
+				item1, item2
+            );
+        }
+	}
 }

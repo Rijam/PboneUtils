@@ -11,7 +11,7 @@ namespace PboneUtils.Projectiles.Selection
             Tile tile = Framing.GetTileSafely(i, j);
             if (Main.tileAlch[tile.TileType])
             {
-                if (tile.TileType > 82)
+                if (tile.TileType > TileID.ImmatureHerbs)
                 {
                     int type = tile.TileFrameX / 18;
                     int herb = 313 + type;

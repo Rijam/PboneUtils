@@ -33,7 +33,6 @@ namespace PboneUtils.Helpers
 #pragma warning restore CS0618 // Type or member is obsolete
 
                 traveler.active = false;
-                traveler.netSkip = -1;
                 traveler.life = 0;
                 traveler = null;
             }

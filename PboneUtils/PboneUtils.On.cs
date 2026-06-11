@@ -19,20 +19,32 @@ namespace PboneUtils
             Terraria.On_Player.TakeUnityPotion += Player_TakeUnityPotion;
             Terraria.On_Player.Spawn += Player_Spawn;
 
-            Terraria.On_Player.ScrollHotbar += Player_ScrollHotbar;
+			// Terraria.On_Player.ScrollHotbar += Player_ScrollHotbar; // Method removed in 1.4.5
+			Terraria.On_Player.TryInterruptingItemUsage += On_Player_TryInterruptingItemUsage;
         }
 
-        // Make the hotbar not scroll if you're holding a Terraformer and you have the scroll mode key held down
-        private void Player_ScrollHotbar(Terraria.On_Player.orig_ScrollHotbar orig, Player self, int Offset)
+		/*
+		// Make the hotbar not scroll if you're holding a Terraformer and you have the scroll mode key held down
+		private void Player_ScrollHotbar(Terraria.On_Player.orig_ScrollHotbar orig, Player self, int Offset)
         {
             if (self.GetModPlayer<TerraformingPlayer>().HoldingTerraformer && PboneUtilsHotkeys.TerraformingScrollModeKey.Current)
                 return;
 
             orig(self, Offset);
         }
+        */
 
-        // Make the player not go to spawn under very specific conditions so teleportation app works
-        private void Player_Spawn(Terraria.On_Player.orig_Spawn orig, Player self, PlayerSpawnContext context)
+		// Make the hotbar not scroll if you're holding a Terraformer and you have the scroll mode key held down
+		private void On_Player_TryInterruptingItemUsage(On_Player.orig_TryInterruptingItemUsage orig, Player self)
+		{
+			if (self.GetModPlayer<TerraformingPlayer>().HoldingTerraformer && PboneUtilsHotkeys.TerraformingScrollModeKey.Current)
+				return;
+
+            orig(self);
+		}
+
+		// Make the player not go to spawn under very specific conditions so teleportation app works
+		private void Player_Spawn(Terraria.On_Player.orig_Spawn orig, Player self, PlayerSpawnContext context)
         {
             if (context != PlayerSpawnContext.RecallFromItem)
             {
@@ -73,12 +85,12 @@ namespace PboneUtils
         }
 
 		// Redirect QuickSpawnItem calls to TreasureBagValueCalculator during loading to average treasure bag sell prices
-		private int Player_QuickSpawnItem_int_int(Terraria.On_Player.orig_QuickSpawnItem_IEntitySource_int_int orig, Player self, IEntitySource source, int item, int stack)
+		private void Player_QuickSpawnItem_int_int(On_Player.orig_QuickSpawnItem_IEntitySource_int_int orig, Player self, IEntitySource source, int item, int stack)
         {
             if (!TreasureBagValueCalculator.Loading)
-                return orig(self, source, item, stack);
+                orig(self, source, item, stack);
             else
-                return TreasureBagValueCalculator.HandleQuickSpawnItem(item, stack);
+                TreasureBagValueCalculator.HandleQuickSpawnItem(item, stack);
         }
     }
 }

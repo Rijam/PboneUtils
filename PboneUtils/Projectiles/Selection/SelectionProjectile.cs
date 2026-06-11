@@ -27,7 +27,8 @@ namespace PboneUtils.Projectiles.Selection
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
             Projectile.penetrate = -1;
-        }
+			Projectile.drawLayer = ProjectileDrawLayerID.OverWiresUI;
+		}
 
         // AI Properties
         public bool Initialized { get => Projectile.localAI[0] == 1; set => Projectile.localAI[0] = value ? 1 : 0; }
@@ -107,15 +108,17 @@ namespace PboneUtils.Projectiles.Selection
             }
         }
 
-        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
+        /*
+        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)// tModPorter Note: Removed. Set Projectile.drawLayer instead
         {
             base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
             overWiresUI.Add(Projectile.whoAmI);
         }
+        */
 
-        public override void PostDraw(Color lightColor)
+        public override void PostDraw(Player player, Color lightColor)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */
         {
-            base.PostDraw(lightColor);
+            base.PostDraw(player, lightColor);
 
             RadialMenu menu = PboneUtils.UI.GetUIState<RadialMenuContainer>().Internal;
             if (Owner.whoAmI == Main.myPlayer && menu != null && !menu.IsHovered()) // Only draw on owner's client

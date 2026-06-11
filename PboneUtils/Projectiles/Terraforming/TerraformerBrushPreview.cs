@@ -5,6 +5,7 @@ using PboneUtils.Items.Building.Terraforming;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace PboneUtils.Projectiles.Terraforming
@@ -21,6 +22,7 @@ namespace PboneUtils.Projectiles.Terraforming
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
             Projectile.penetrate = -1;
+            Projectile.drawLayer = ProjectileDrawLayerID.OverWiresUI;
         }
 
         public ref TerraformingBrush GetCurrentBrush()
@@ -45,13 +47,15 @@ namespace PboneUtils.Projectiles.Terraforming
             GetCurrentBrush().Position = Projectile.Center.ToTileCoordinates();
         }
 
-        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
+        /*
+        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)// tModPorter Note: Removed. Set Projectile.drawLayer instead
         {
             base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
             overWiresUI.Add(Projectile.whoAmI);
         }
+        */
 
-        public override bool PreDraw(ref Color lightColor)
+        public override bool PreDraw(Player player, ref Color lightColor)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */
         {
             if (Owner.whoAmI != Main.myPlayer)
                 return false;

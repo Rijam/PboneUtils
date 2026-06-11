@@ -9,7 +9,8 @@ namespace PboneUtils.Buffs
         {
             base.SetStaticDefaults();
             Main.buffNoTimeDisplay[Type] = true;
-        }
+            BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
+		}
 
         public override void Update(Player player, ref int buffIndex)
         {
@@ -32,6 +33,7 @@ namespace PboneUtils.Buffs
 
             // Bast Statue
             Main.SceneMetrics.HasCatBast = true;
+            player.statDefense += 5; // Main.SceneMetrics.HasCatBast doesn't actually increase the defense. The buff does.
 
             // Disable other buffs
             player.buffImmune[BuffID.Campfire] = true;

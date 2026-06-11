@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.Localization;
@@ -40,7 +41,9 @@ namespace PboneUtils.NPCs.Town
             };
 
             NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, drawModifiers);
-        }
+
+			NPCID.Sets.NPCPortraits.Add(Type, NPCID.Sets.BasicPortrait($"{Texture}_Portrait"));
+		}
 
         public override void SetDefaults()
         {
@@ -48,7 +51,7 @@ namespace PboneUtils.NPCs.Town
             NPC.friendly = true;
             NPC.width = 18;
             NPC.height = 40;
-            NPC.aiStyle = 7;
+            NPC.aiStyle = NPCAIStyleID.Passive;
             NPC.damage = 10;
             NPC.defense = 15;
             NPC.lifeMax = 250;
@@ -96,11 +99,10 @@ namespace PboneUtils.NPCs.Town
             return chats.Get();
         }
 
-        public override void OnChatButtonClicked(bool firstButton, ref string shop) => shop = Shop1;
-        public override void SetChatButtons(ref string button, ref string button2)
-        {
-            button = Language.GetTextValue("LegacyInterface.28");
-        }
+		public override void RegisterChatButtons(NPCInteractionList interactions)
+		{
+			interactions.InsertBefore(NPCInteractions.Shop(Shop1), NPCInteractionDatabase.CloseButton);
+		}
 
 		public override void AddShops()
 		{

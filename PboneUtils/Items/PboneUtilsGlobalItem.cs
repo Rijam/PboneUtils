@@ -43,14 +43,14 @@ namespace PboneUtils.Items
             }
         }
 
-        public override bool OnPickup(Item item, Player player)
+        public override bool OnPickup(WorldItem item, Player player)
         {
             PbonePlayer mPlayer = player.GetModPlayer<PbonePlayer>();
 
             if (mPlayer.PhilosophersStone && player.HeldItem.type == ModContent.ItemType<PhilosophersStone>() && !CoinHelper.CoinTypes.Contains(item.type))
             {
                 SoundEngine.PlaySound(SoundID.CoinPickup);
-                player.SellItem(item, item.stack);
+                player.SellItem(item.inner, item.stack);
 
                 return false;
             }
@@ -58,7 +58,7 @@ namespace PboneUtils.Items
             return base.OnPickup(item, player);
         }
 
-        public override bool CanPickup(Item item, Player player)
+        public override bool CanPickup(WorldItem item, Player player)
         {
             PbonePlayer mPlayer = player.GetModPlayer<PbonePlayer>();
             if (mPlayer.PhilosophersStone && player.HeldItem.type == ModContent.ItemType<PhilosophersStone>())

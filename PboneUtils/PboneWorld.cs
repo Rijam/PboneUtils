@@ -123,9 +123,9 @@ namespace PboneUtils
             MysteriousTraderShop = new List<int>();
         }
 
-		public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight)
+		public override void ModifyWorldGenTasks(List<GenPass> tasks)
         {
-            base.ModifyWorldGenTasks(tasks, ref totalWeight);
+            base.ModifyWorldGenTasks(tasks);
             ModWorldGen = new ModWorldgenManager();
 
             //tasks.Add(new PassLegacy("pbone's Utilities: Petrified Safes", new WorldGenLegacyMethod(ModWorldGen.GenPetrifiedSafes)));

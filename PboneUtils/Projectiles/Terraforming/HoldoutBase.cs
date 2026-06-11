@@ -22,7 +22,7 @@ namespace PboneUtils.Projectiles.Terraforming
             Projectile.timeLeft = 2;
 
             // Thanks, ExampleLastPrismHoldout
-            Vector2 rotatedRelativePoint = Owner.RotatedRelativePointOld(Owner.MountedCenter, true);
+            Vector2 rotatedRelativePoint = Owner.RotatedRelativePoint(Owner.MountedCenter, true);
             Projectile.velocity = Main.MouseWorld - rotatedRelativePoint;
 
             Projectile.Center = rotatedRelativePoint;

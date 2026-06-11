@@ -64,14 +64,14 @@ namespace PboneUtils.Items
             }
         }
 
-        public override void PostDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI)
+        public override void PostDrawInWorld(WorldItem item, SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI)
         {
-            base.PostDrawInWorld(spriteBatch, lightColor, alphaColor, rotation, scale, whoAmI);
+            base.PostDrawInWorld(item, spriteBatch, lightColor, alphaColor, rotation, scale, whoAmI);
 
             if (DrawGlowmask)
             {
                 Texture2D texture = ModContent.Request<Texture2D>(GlowmaskTexture).Value;
-                Vector2 position = new Vector2(Item.position.X - Main.screenPosition.X + Item.width * 0.5f, Item.position.Y - Main.screenPosition.Y + Item.height - texture.Height * 0.5f + 2f);
+                Vector2 position = new Vector2(item.position.X - Main.screenPosition.X + Item.width * 0.5f, item.position.Y - Main.screenPosition.Y + item.height - texture.Height * 0.5f + 2f);
                 spriteBatch.Draw(texture, position, null, ModifyGlowmaskColor, rotation, texture.Size() * 0.5f, scale, SpriteEffects.None, 0f);
             }
         }

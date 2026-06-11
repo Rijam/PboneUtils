@@ -31,10 +31,10 @@ namespace PboneUtils.Tiles
             TileObjectData.newTile.LavaDeath = true;
             TileObjectData.addTile(Type);
 
-            AddToArray(ref TileID.Sets.RoomNeeds.CountsAsDoor);
+            TileID.Sets.RoomNeeds.CountsAsDoor[Type] = true;
             AddMapEntry(Color.Black);
 
-            DustType = 109; // DustID.Asphalt, compiling doesn't work with DustID.Asphalt for whatever reason
+            DustType = DustID.Asphalt;
 
             //ItemDrop = ModContent.ItemType<AsphaltPlatform>();
             AdjTiles = new int[] { TileID.Platforms };

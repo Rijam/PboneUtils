@@ -9,7 +9,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace PboneUtils.Items.Liquid
+namespace PboneUtils.Items.Liquids
 {
     public class LiquidCombo : PboneUtilsItem
     {

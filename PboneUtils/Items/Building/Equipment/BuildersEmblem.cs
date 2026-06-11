@@ -25,7 +25,7 @@ namespace PboneUtils.Items.Building.Equipment
 
         public override void AddRecipes()
         {
-            CreateRecipe(1).AddRecipeGroup(ModRecipeManager.Recipes.AnyCopperBar, 8).AddRecipeGroup(RecipeGroupID.IronBar, 6).AddRecipeGroup(ModRecipeManager.Recipes.AnySilverBar, 4).AddRecipeGroup(ModRecipeManager.Recipes.AnySilverBar, 2).AddRecipeGroup(ModRecipeManager.Recipes.AnyDemoniteBar, 8).AddTile(TileID.Anvils).Register();
+            CreateRecipe(1).AddRecipeGroup(ModRecipeManager.Recipes.AnyCopperBar, 8).AddRecipeGroup(RecipeGroups.IronBar, 6).AddRecipeGroup(ModRecipeManager.Recipes.AnySilverBar, 4).AddRecipeGroup(ModRecipeManager.Recipes.AnySilverBar, 2).AddRecipeGroup(ModRecipeManager.Recipes.AnyDemoniteBar, 8).AddTile(TileID.Anvils).Register();
         }
     }
 }

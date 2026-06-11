@@ -1,16 +1,14 @@
-﻿using Terraria.GameContent.Bestiary;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using PboneLib.Utils;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.GameContent;
+using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.Personalities;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.Utilities;
-using Terraria.GameContent;
-using ReLogic.Content;
-using Terraria.GameContent.Personalities;
 
 namespace PboneUtils.NPCs.Town
 {
@@ -60,6 +58,8 @@ namespace PboneUtils.NPCs.Town
             NPCProfile = new Profiles.StackedNPCProfile(
                new Profiles.DefaultNPCProfile(Texture, NPCHeadLoader.GetHeadSlot(HeadTexture), (GetType().Namespace + ".Miner").Replace('.', '/') + "_Party")
             );
+
+            NPCID.Sets.NPCPortraits.Add(Type, NPCID.Sets.BasicPortrait($"{Texture}_Portrait"));
 		}
 
         public override void SetDefaults()
@@ -68,7 +68,7 @@ namespace PboneUtils.NPCs.Town
             NPC.friendly = true;
             NPC.width = 18;
             NPC.height = 40;
-            NPC.aiStyle = 7;
+            NPC.aiStyle = NPCAIStyleID.Passive;
             NPC.damage = 10;
             NPC.defense = 15;
             NPC.lifeMax = 250;
@@ -124,11 +124,10 @@ namespace PboneUtils.NPCs.Town
             return chats;
         }
 
-        public override void OnChatButtonClicked(bool firstButton, ref string shop) => shop = Shop1;
-        public override void SetChatButtons(ref string button, ref string button2)
-        {
-            button = Language.GetTextValue("LegacyInterface.28");
-        }
+		public override void RegisterChatButtons(NPCInteractionList interactions)
+		{
+            interactions.InsertBefore(NPCInteractions.Shop(Shop1), NPCInteractionDatabase.CloseButton);
+		}
 
 		public override void AddShops()
 		{

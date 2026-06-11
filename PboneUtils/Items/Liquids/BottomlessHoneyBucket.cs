@@ -4,7 +4,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace PboneUtils.Items.Liquid
+namespace PboneUtils.Items.Liquids
 {
     public class BottomlessHoneyBucket : PboneUtilsItem
     {

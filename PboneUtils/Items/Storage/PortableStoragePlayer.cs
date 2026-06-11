@@ -64,7 +64,7 @@ namespace PboneUtils.Items.Storage
                     else
                         Player.chest = -1;
 
-                    Recipe.FindRecipes();
+                    // Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
                 }
             }
             else
@@ -73,7 +73,7 @@ namespace PboneUtils.Items.Storage
 
                 whoAmI = -1;
                 Player.chest = BankID.None;
-                Recipe.FindRecipes();
+                // Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
             }
         }
 

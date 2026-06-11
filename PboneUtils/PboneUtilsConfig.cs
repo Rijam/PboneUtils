@@ -54,7 +54,7 @@ namespace PboneUtils
         [ReloadRequired]
         public int AverageBossBagsSlider;
 
-        [DefaultValue(true)]
+        [DefaultValue(false)]
         [ReloadRequired]
         public bool MaxStackIncrease;
 
