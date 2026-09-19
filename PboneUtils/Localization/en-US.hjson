@@ -779,6 +779,8 @@ Mods: {
 					FarFromHome: "{$Mods.PboneUtils.TownNPCMood.MysteriousTrader.FarFromHome}"
 					NoHome: "{$Mods.PboneUtils.TownNPCMood.MysteriousTrader.NoHome}"
 					Content: "{$Mods.PboneUtils.TownNPCMood.MysteriousTrader.Content}"
+					LikeBiome: "{$Mods.PboneUtils.TownNPCMood.MysteriousTrader.LikeBiome}"
+					LikeNPC: "{$Mods.PboneUtils.TownNPCMood.MysteriousTrader.LikeNPC}"
 				}
 
 				Census_SpawnCondition: "{$Mods.PboneUtils.MysteriousTrader.Census.SpawnCondition}"

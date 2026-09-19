@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.Personalities;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -41,6 +42,12 @@ namespace PboneUtils.NPCs.Town
             };
 
             NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, drawModifiers);
+
+			NPC.Happiness
+				.SetBiomeAffection<ForestBiome>(AffectionLevel.Like)
+				.SetNPCAffection(NPCID.Merchant, AffectionLevel.Like)
+			//Princess is automatically set
+			; // < Mind the semicolon!
 
 			NPCID.Sets.NPCPortraits.Add(Type, NPCID.Sets.BasicPortrait($"{Texture}_Portrait"));
 		}

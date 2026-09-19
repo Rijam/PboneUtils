@@ -75,7 +75,7 @@ namespace PboneUtils.Items.Magnets
                             d.alpha = 200;
                         }
 
-                        item.noGrabDelay = 0;
+                        // item.noGrabDelay = 0;
                         item.Center = Main.LocalPlayer.Center;
                         mPlayer.SuperGrabCooldown = superGrabCooldownMax;
 

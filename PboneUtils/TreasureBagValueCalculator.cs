@@ -56,7 +56,7 @@ namespace PboneUtils
         {
             Item instance = new Item();
             instance.SetDefaults(item);
-            Main.item[0] = instance.ToWorldItem(); // I think this is required for mods that use the Main.item whoAmI to change instanced fields
+            // Main.item[0] = instance.ToWorldItem(); // I think this is required for mods that use the Main.item whoAmI to change instanced fields
 
             int realValue = instance.value * stack;
 
